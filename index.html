@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Expense Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">₹</span>
+                <h2>MoneyMate</h2>
+            </div>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+                <a href="#transactions" class="nav-link">↔ Transactions</a>
+                <a href="#analytics" class="nav-link">▥ Analytics</a>
+                <a href="#analysis" class="nav-link">∑ Math Analysis</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Manage your money.</p>
+                <p>Understand your spending.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+
+                <div>
+                    <p class="welcome-text">PERSONAL FINANCE</p>
+                    <h1>Expense Tracker</h1>
+                    <p class="subtitle">
+                        A simple way to understand your money.
+                    </p>
+                </div>
+
+                <div class="header-date">
+                    <span>Today</span>
+                    <strong id="currentDate">Loading...</strong>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard -->
+            <section id="dashboard">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Financial Overview</h2>
+                        <p>Here's a summary of your money.</p>
+                    </div>
+
+                    <select id="overviewFilter">
+                        <option value="month">This Month</option>
+                        <option value="week">This Week</option>
+                        <option value="year">This Year</option>
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+
+                    <div class="summary-card income-card">
+                        <div class="card-top">
+                            <span>Total Income</span>
+                            <span class="card-icon">↗</span>
+                        </div>
+
+                        <h2 id="totalIncome">₹0</h2>
+                        <p>Money received</p>
+                    </div>
+
+
+                    <div class="summary-card expense-card">
+                        <div class="card-top">
+                            <span>Total Expenses</span>
+                            <span class="card-icon">↘</span>
+                        </div>
+
+                        <h2 id="totalExpense">₹0</h2>
+                        <p>Money spent</p>
+                    </div>
+
+
+                    <div class="summary-card balance-card">
+                        <div class="card-top">
+                            <span>Remaining Balance</span>
+                            <span class="card-icon">₹</span>
+                        </div>
+
+                        <h2 id="remainingBalance">₹0</h2>
+                        <p>Money currently remaining</p>
+                    </div>
+
+
+                    <div class="summary-card savings-card">
+                        <div class="card-top">
+                            <span>Average Daily Expense</span>
+                            <span class="card-icon">◷</span>
+                        </div>
+
+                        <h2 id="averageExpense">₹0</h2>
+                        <p>Average money spent per day</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add Transaction -->
+            <section class="transaction-form-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Add a Transaction</h2>
+                        <p>Record the money you receive or spend.</p>
+                    </div>
+                </div>
+
+
+                <form id="transactionForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="transactionType">
+                                Transaction Type
+                            </label>
+
+                            <select id="transactionType" required>
+                                <option value="income">Income / Credit</option>
+                                <option value="expense">Expense / Debit</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="Enter amount"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+
+                            <select id="category" required>
+                                <option value="">Select category</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Education">Education</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="transactionDate">Date</label>
+
+                            <input
+                                type="date"
+                                id="transactionDate"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group description-group">
+                            <label for="description">Description</label>
+
+                            <input
+                                type="text"
+                                id="description"
+                                placeholder="Example: Lunch, Bus ticket..."
+                                maxlength="100"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="primary-button">
+                        + Add Transaction
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Transactions -->
+            <section id="transactions" class="transactions-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Keep track of your money movements.</p>
+                    </div>
+
+                    <select id="transactionFilter">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income Only</option>
+                        <option value="expense">Expenses Only</option>
+                    </select>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+
+                            <tr id="emptyTransaction">
+                                <td colspan="6">
+                                    No transactions yet. Add your first one!
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Graphs and Analytics -->
+            <section id="analytics" class="analytics-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Visual Money Analysis</h2>
+                        <p>Understand your finances through simple graphs.</p>
+                    </div>
+                </div>
+
+
+                <div class="charts-grid">
+
+                    <!-- Income vs Expense -->
+                    <div class="chart-card">
+
+                        <h3>Income vs Expenses</h3>
+
+                        <p>Compare the money received and spent.</p>
+
+                        <div class="chart-container">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Monthly Expenses -->
+                    <div class="chart-card">
+
+                        <h3>Monthly Spending</h3>
+
+                        <p>See how your expenses change over time.</p>
+
+                        <div class="chart-container">
+                            <canvas id="monthlyExpenseChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Category Analysis -->
+                    <div class="chart-card">
+
+                        <h3>Where Does Your Money Go?</h3>
+
+                        <p>Understand your spending categories.</p>
+
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Daily Spending -->
+                    <div class="chart-card">
+
+                        <h3>Daily Spending Pattern</h3>
+
+                        <p>Find out how much you spend each day.</p>
+
+                        <div class="chart-container">
+                            <canvas id="dailyExpenseChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Mathematical Analysis -->
+            <section id="analysis" class="math-analysis-section">
+
+                <div class="math-intro">
+
+                    <div>
+                        <span class="math-label">OPTIONAL LEARNING SECTION</span>
+
+                        <h2>In-Depth Mathematical Analysis</h2>
+
+                        <p>
+                            Want to understand how your financial
+                            results are calculated?
+                        </p>
+                    </div>
+
+                    <div class="math-icon">∑</div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="toggleAnalysis"
+                    class="analysis-button"
+                    aria-expanded="false"
+                    aria-controls="analysisContent"
+                >
+                    <span>∑</span>
+                    View In-Depth Mathematical Analysis
+                    <span class="arrow">⌄</span>
+                </button>
+
+
+                <!-- Hidden until user clicks -->
+                <div id="analysisContent" class="analysis-content" hidden>
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Let's Understand Your Numbers</h3>
+                            <p>
+                                Every calculation is explained
+                                step by step using your own data.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="calculation-grid">
+
+                        <div class="calculation-card">
+                            <h4>1. Total Income</h4>
+                            <p>Adding all the money received.</p>
+
+                            <div id="incomeCalculation">
+                                Waiting for transaction data...
+                            </div>
+                        </div>
+
+
+                        <div class="calculation-card">
+                            <h4>2. Total Expenses</h4>
+                            <p>Adding all the money spent.</p>
+
+                            <div id="expenseCalculation">
+                                Waiting for transaction data...
+                            </div>
+                        </div>
+
+
+                        <div class="calculation-card">
+                            <h4>3. Remaining Balance</h4>
+                            <p>Income minus expenses.</p>
+
+                            <div id="balanceCalculation">
+                                Waiting for transaction data...
+                            </div>
+                        </div>
+
+
+                        <div class="calculation-card">
+                            <h4>4. Average Daily Expense</h4>
+                            <p>Total expenses divided by the number of days.</p>
+
+                            <div id="averageCalculation">
+                                Waiting for transaction data...
+                            </div>
+                        </div>
+
+
+                        <div class="calculation-card">
+                            <h4>5. Expense Percentage</h4>
+                            <p>How much of your income you have spent.</p>
+
+                            <div id="percentageCalculation">
+                                Waiting for transaction data...
+                            </div>
+                        </div>
+
+
+                        <div class="calculation-card">
+                            <h4>6. Highest Spending Category</h4>
+                            <p>Finding the category where you spent the most.</p>
+
+                            <div id="categoryCalculation">
+                                Waiting for transaction data...
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="math-conclusion">
+                        <h3>What Do These Numbers Mean?</h3>
+
+                        <p id="financialConclusion">
+                            Add transactions to see your financial summary.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>MoneyMate © 2026 | Spend wisely. Save better.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,747 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f7fb;
+    color: #202938;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button,
+select {
+    cursor: pointer;
+}
+
+
+/* =================================
+   2. MAIN LAYOUT
+================================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #17243b;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.main-content {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 35px 40px;
+}
+
+
+/* =================================
+   3. SIDEBAR
+================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-icon {
+    background: #5c8df6;
+    color: white;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-link {
+    color: #b7c3d7;
+    text-decoration: none;
+    padding: 14px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #304361;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #34435b;
+    padding-top: 20px;
+    color: #aab8cc;
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* =================================
+   4. HEADER
+================================= */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.welcome-text {
+    color: #6685c3;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.top-header h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin-bottom: 7px;
+}
+
+.subtitle,
+.section-heading p {
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.header-date {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    padding: 13px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    color: #8290a5;
+}
+
+.header-date strong {
+    color: #26364d;
+    font-size: 14px;
+}
+
+
+/* =================================
+   5. SECTION HEADINGS
+================================= */
+
+section {
+    margin-bottom: 40px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+    color: #26364d;
+}
+
+.section-heading select {
+    padding: 10px 14px;
+    border: 1px solid #e1e7f0;
+    background: white;
+    border-radius: 9px;
+    color: #52627a;
+    outline: none;
+}
+
+
+/* =================================
+   6. SUMMARY CARDS
+================================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #e9edf4;
+    box-shadow: 0 4px 15px rgba(28, 47, 77, 0.03);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(28, 47, 77, 0.07);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #75839a;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 5px;
+}
+
+.card-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.income-card .card-icon {
+    background: #e5f8ed;
+    color: #20a765;
+}
+
+.expense-card .card-icon {
+    background: #fff0ed;
+    color: #ec715e;
+}
+
+.balance-card .card-icon {
+    background: #e9efff;
+    color: #5078e7;
+}
+
+.savings-card .card-icon {
+    background: #fff5df;
+    color: #d79b32;
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    margin: 18px 0 7px;
+    color: #26364d;
+    overflow-wrap: anywhere;
+}
+
+.summary-card p {
+    font-size: 11px;
+    color: #97a2b2;
+}
+
+
+/* =================================
+   7. FORM SECTION
+================================= */
+
+.transaction-form-section,
+.transactions-section,
+.chart-card,
+.math-analysis-section {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(28, 47, 77, 0.03);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #53627a;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e2e8f0;
+    background: #fbfcfe;
+    border-radius: 9px;
+    outline: none;
+    color: #34435b;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #638cf2;
+    box-shadow: 0 0 0 3px rgba(99, 140, 242, 0.12);
+}
+
+.description-group {
+    grid-column: span 2;
+}
+
+.primary-button {
+    margin-top: 23px;
+    background: #527ff0;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: #3c68d5;
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   8. TRANSACTION TABLE
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #f7f9fc;
+}
+
+th {
+    color: #8996a9;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    padding: 14px 12px;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 12px;
+    color: #52627a;
+}
+
+td:first-child {
+    color: #26364d;
+    font-weight: 700;
+}
+
+.income-text {
+    color: #1a9c60;
+    font-weight: 700;
+}
+
+.expense-text {
+    color: #e66a58;
+    font-weight: 700;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.income-badge {
+    background: #e5f8ed;
+    color: #1a9c60;
+}
+
+.expense-badge {
+    background: #fff0ed;
+    color: #e66a58;
+}
+
+.delete-button,
+.edit-button {
+    border: none;
+    background: #f0f3f8;
+    color: #53627a;
+    padding: 7px 9px;
+    border-radius: 6px;
+    margin-right: 4px;
+    font-size: 11px;
+}
+
+.delete-button:hover {
+    background: #ffe7e3;
+    color: #d94d3e;
+}
+
+.edit-button:hover {
+    background: #e5edff;
+    color: #416fd9;
+}
+
+#emptyTransaction td {
+    text-align: center;
+    padding: 35px 10px;
+    color: #9aa5b5;
+}
+
+
+/* =================================
+   9. CHARTS
+================================= */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.chart-card {
+    padding: 23px;
+    min-width: 0;
+}
+
+.chart-card h3 {
+    font-size: 15px;
+    color: #26364d;
+    margin-bottom: 7px;
+}
+
+.chart-card p {
+    color: #929eaf;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 260px;
+}
+
+
+/* =================================
+   10. MATHEMATICAL ANALYSIS
+================================= */
+
+.math-analysis-section {
+    padding: 28px;
+}
+
+.math-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.math-label {
+    color: #6385d7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.math-intro h2 {
+    font-size: 22px;
+    margin: 9px 0;
+    color: #26364d;
+}
+
+.math-intro p {
+    font-size: 13px;
+    color: #8793a6;
+    line-height: 1.6;
+}
+
+.math-icon {
+    width: 55px;
+    height: 55px;
+    background: #edf2ff;
+    color: #527ff0;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.analysis-button {
+    width: 100%;
+    background: #edf2ff;
+    color: #426ed8;
+    border: 1px solid #dce6ff;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.analysis-button:hover {
+    background: #dfe9ff;
+}
+
+.analysis-button .arrow {
+    margin-left: auto;
+    font-size: 19px;
+}
+
+.analysis-content {
+    margin-top: 28px;
+}
+
+.analysis-content[hidden] {
+    display: none;
+}
+
+.calculation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.calculation-card {
+    padding: 20px;
+    background: #f8faff;
+    border: 1px solid #e9eef8;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.calculation-card h4 {
+    font-size: 14px;
+    color: #344a6b;
+    margin-bottom: 8px;
+}
+
+.calculation-card p {
+    color: #8793a6;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.calculation-card div {
+    color: #416fd5;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.calculation-card .calculation-result {
+    display: block;
+    margin-top: 8px;
+    padding-top: 9px;
+    border-top: 1px dashed #cbd8ed;
+    font-weight: 800;
+    color: #26364d;
+}
+
+.math-conclusion {
+    margin-top: 20px;
+    background: #eaf7ef;
+    border: 1px solid #d6efdf;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.math-conclusion h3 {
+    color: #238552;
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.math-conclusion p {
+    color: #507b62;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   11. FOOTER
+================================= */
+
+.footer {
+    text-align: center;
+    color: #9ba6b6;
+    font-size: 11px;
+    padding: 15px 0;
+}
+
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .nav-link {
+        white-space: nowrap;
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 25px 16px;
+    }
+
+    .top-header h1 {
+        font-size: 25px;
+    }
+
+    .header-date {
+        display: none;
+    }
+
+    .charts-grid,
+    .calculation-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .description-group {
+        grid-column: span 1;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .math-intro h2 {
+        font-size: 18px;
+    }
+
+    .transaction-form-section,
+    .transactions-section,
+    .math-analysis-section {
+        padding: 18px;
+    }
+
+    .analysis-button {
+        font-size: 11px;
+    }
+
+}
